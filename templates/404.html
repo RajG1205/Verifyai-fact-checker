@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The requested VerifyAI page could not be found.">
+  <meta name="theme-color" content="#071B2B">
+  <title>Page Not Found — VerifyAI</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}?v=10">
+  <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <style>
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 24px 16px;
+      background-color: var(--bg);
+    }
+    .error-card {
+      max-width: 480px;
+      width: 100%;
+      text-align: center;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 44px 32px;
+      box-shadow: var(--shadow-md);
+    }
+    .error-card img {
+      width: 48px;
+      height: 48px;
+      margin-bottom: 20px;
+    }
+    .error-code {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--blue);
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .error-card h1 {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+    .error-card p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin: 0 0 24px;
+    }
+    .btn-home {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue);
+      color: #ffffff;
+      padding: 9px 20px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background-color 0.15s, transform 0.15s;
+    }
+    .btn-home:hover {
+      background: var(--blue-hover);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body>
+  <main class="error-card">
+    <a href="/" aria-label="VerifyAI home">
+      <img src="{{ url_for('static', filename='verifyai-logo.svg') }}?v=10" alt="VerifyAI logo">
+    </a>
+    <div><span class="error-code">HTTP 404 &middot; ROUTE UNRESOLVED</span></div>
+    <h1>Page not found</h1>
+    <p>The address may be mistyped or the requested fact-checking page or resource has moved.</p>
+    <a class="btn-home" href="/">Return to VerifyAI</a>
+    <div style="margin-top: 28px; font-size: 11px; color: var(--dim); border-top: 1px solid var(--line); padding-top: 16px;">
+      Built by {{ studio_name|default('Mech Labs') }} &middot; &copy; {{ copyright_year|default('2026') }} {{ developer_name|default('VerifyAI') }}. All rights reserved.
+    </div>
+  </main>
+</body>
+</html>

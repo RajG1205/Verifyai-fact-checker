@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Learn what VerifyAI processes when you submit a claim and how the system handles user requests.">
+  <meta name="theme-color" content="#071B2B">
+  <title>Privacy Policy — VerifyAI</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}?v=10">
+  <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+  <style>
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+    }
+    .legal-shell {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 36px 20px 80px;
+    }
+    .legal-nav-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .legal-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .legal-brand img {
+      width: 32px;
+      height: 32px;
+    }
+    .legal-brand strong {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: var(--text);
+    }
+    .legal-brand strong span {
+      color: #1D2DBD;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--blue);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--line);
+      transition: all 0.15s ease;
+    }
+    .back-link:hover {
+      background: var(--surface-muted);
+      border-color: var(--surface-border-strong);
+      color: var(--blue-hover);
+    }
+    .legal-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      box-shadow: var(--shadow-sm);
+    }
+    .legal-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--blue);
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    h1 {
+      font-size: clamp(26px, 4vw, 34px);
+      letter-spacing: -0.03em;
+      margin: 0 0 8px;
+      color: var(--text);
+    }
+    .effective-date {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 28px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--line);
+    }
+    h2 {
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      margin: 28px 0 10px;
+      color: var(--text);
+    }
+    p, li {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #091540;
+    }
+    ul {
+      padding-left: 20px;
+    }
+    li {
+      margin: 6px 0;
+    }
+    .legal-footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--muted);
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .legal-footer a {
+      color: var(--blue);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .legal-footer a:hover {
+      text-decoration: underline;
+    }
+    @media (max-width: 600px) {
+      .legal-card {
+        padding: 24px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="legal-shell">
+    <div class="legal-nav-bar">
+      <a class="legal-brand" href="/" aria-label="VerifyAI home">
+        <img src="{{ url_for('static', filename='verifyai-logo.svg') }}?v=10" alt="VerifyAI logo">
+        <strong>Verify<span>AI</span></strong>
+      </a>
+      <a class="back-link" href="/">← Return to Home</a>
+    </div>
+
+    <main class="legal-card">
+      <div class="legal-badge">DATA GOVERNANCE &middot; PRIVACY PROTOCOL</div>
+      <h1>Privacy Policy</h1>
+      <div class="effective-date">Last updated: November 26, 2026</div>
+
+      <p>This Privacy Policy explains how VerifyAI processes text, technical metadata, and search queries when you evaluate claims or browse news headlines on this service.</p>
+
+      <h2>1. Information You Submit</h2>
+      <p>When you submit a claim or headline for verification, that text is transmitted to our application server to retrieve relevant evidence and synthesize an assessment. The text is processed in memory and cached temporarily using non-identifying cryptographic hashes to prevent redundant API queries. We advise users never to submit confidential credentials, private personal information, financial data, or passwords.</p>
+
+      <h2>2. Technical &amp; Operational Data</h2>
+      <p>VerifyAI processes standard technical request metadata, such as client IP addresses and user-agent headers, strictly for system security, reverse-proxy routing, and enforcement of fair-use rate limits (3 fact-check searches per day per IP address and 12 requests per minute per IP address).</p>
+
+      <h2>3. Third-Party API Providers</h2>
+      <p>To evaluate claims and display live news, VerifyAI integrates with third-party service providers:</p>
+      <ul>
+        <li><strong>Tavily API</strong>: Queries the public web for news articles, government reports, and factual citations.</li>
+        <li><strong>Groq API</strong>: Analyzes retrieved evidence to synthesize structured fact-checking verdicts using zero-temperature reasoning models.</li>
+        <li><strong>NewsAPI &amp; Public RSS Feeds</strong>: Retrieves current global headlines.</li>
+      </ul>
+      <p>These external services process requests in accordance with their respective privacy policies. VerifyAI does not sell or distribute user submissions to third-party data brokers.</p>
+
+      <h2>4. Cookies &amp; Tracking</h2>
+      <p>VerifyAI does not use third-party tracking cookies, behavioral tracking pixels, or cross-site advertising technologies.</p>
+
+      <h2>5. Security Safeguards</h2>
+      <p>All client-server communications use HTTPS encryption. Security headers (Content Security Policy, strict referrer policy, X-Content-Type-Options, and X-Frame-Options) are enforced to safeguard sessions against unauthorized framing and injection attacks.</p>
+
+      <div class="legal-footer">
+        <span>Built by {{ studio_name|default('Mech Labs') }} &middot; &copy; {{ copyright_year|default('2026') }} {{ developer_name|default('VerifyAI') }}. All rights reserved.</span>
+        <a href="/terms">Terms of Use →</a>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

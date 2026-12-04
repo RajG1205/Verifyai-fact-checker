@@ -1,0 +1,17 @@
+{
+  "name": "VerifyAI \u2014 News Intelligence & Fact Checking",
+  "short_name": "VerifyAI",
+  "description": "Live news discovery and evidence-led fact checking.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F3F6FC",
+  "theme_color": "#091540",
+  "icons": [
+    {
+      "src": "/static/favicon.svg?v=10",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

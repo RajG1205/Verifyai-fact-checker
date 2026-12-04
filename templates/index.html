@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071B2B">
+  <meta name="description" content="Verify claims, news headlines, and viral statements against retrieved primary sources with VerifyAI.">
+  <meta property="og:title" content="VerifyAI — News Intelligence & Fact Checking">
+  <meta property="og:description" content="Submit a claim to review retrieved evidence, inspect sources, and examine confidence estimates before sharing.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg') }}?v=10">
+<link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}">
+  <title>VerifyAI — News Intelligence & Fact Checking</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/site.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/" aria-label="VerifyAI homepage">
+        <img class="brand-logo" src="{{ url_for('static', filename='verifyai-logo.svg') }}?v=10" alt="VerifyAI logo">
+        <div class="brand-text">
+          <strong>Verify<span>AI</span></strong>
+        </div>
+      </a>
+
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav class="nav" id="siteNav" aria-label="Main navigation">
+        <a class="active" href="#home">Overview</a>
+        <a href="#fact-check">Fact check</a>
+        <a href="#live-news">Live desk</a>
+        <a href="#how-it-works">How it works</a>
+        <a href="#about">Contact</a>
+        <a href="#about">About</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="hero-copy">
+        <div class="eyebrow"><i></i> VERIFYAI &nbsp;·&nbsp; NEWS INTELLIGENCE</div>
+        <p class="hero-overline">A CLEARER READ ON A NOISY WORLD.</p>
+        <h1 id="heroTitle">Read beyond the headline.<br><em>Follow the evidence.</em></h1>
+        <p class="lead">A live news desk and evidence-led fact-checking workspace. Discover what is happening, question what you see, and inspect the sources behind the story.</p>
+        <div class="hero-actions">
+          <a class="hero-cta" href="#live-news">Browse the live desk <span aria-hidden="true">↗</span></a>
+          <a class="hero-secondary" href="#fact-check">Check a claim <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero-points">
+          <span><b>01</b> Live news discovery</span>
+          <span><b>02</b> Evidence-led verification</span>
+          <span><b>03</b> Source transparency</span>
+        </div>
+      </div>
+      <aside class="hero-visual" aria-label="VerifyAI news and fact-checking workflow">
+        <div class="visual-topline"><span class="visual-live"><i></i> LIVE COVERAGE</span><span>VERIFYAI / 01</span></div>
+        <div class="signal-orbit" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="orbit-core"><span>V</span><i></i></div>
+          <b class="orbit-tag tag-a">NEWS</b><b class="orbit-tag tag-b">FACTS</b><b class="orbit-tag tag-c">SOURCES</b>
+        </div>
+        <div class="visual-caption"><strong>From headline</strong><span>to sourced context.</span></div>
+        <div class="visual-footer"><span>DISCOVER</span><span class="visual-line"></span><span>QUESTION</span><span class="visual-line"></span><span>VERIFY</span></div>
+      </aside>
+    </section>
+
+    <section class="search-wrap" id="fact-check" aria-labelledby="checkSectionTitle">
+      <h2 id="checkSectionTitle" class="sr-only">Check a claim</h2>
+      <div class="searchbox">
+        <div class="claim-toolbar">
+          <label class="claim-label" for="claimInput">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            Claim or headline to evaluate
+          </label>
+          <div class="char-counter" id="charCounter" aria-live="polite">
+            <span id="charCount">0</span> / 5,000 characters
+          </div>
+        </div>
+
+        <textarea id="claimInput" maxlength="5000" rows="3" placeholder="e.g. Did NASA fake the moon landing? Or paste an article statement to corroborate..." aria-describedby="claimHelp"></textarea>
+        <span id="claimHelp" class="sr-only">Enter a claim or headline. Press Enter or click the button to submit.</span>
+
+        <div class="search-actions">
+          <div class="key-hint">
+            <span>Press <kbd>Enter</kbd> to verify</span>
+          </div>
+          <div class="search-buttons">
+            <button type="button" class="secondary-btn" id="clearBtn" onclick="clearClaim()" aria-label="Clear claim input and results">Clear</button>
+            <button type="button" class="primary" id="checkBtn" onclick="checkClaim()" aria-label="Verify claim">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+              Verify claim
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="examples" aria-label="Latest claims">
+        <span class="examples-label">Sample claims:</span>
+        <button type="button" class="example" onclick="useExample('James Webb Space Telescope discovered alien life')">James Webb &amp; alien life</button>
+        <button type="button" class="example" onclick="useExample('Did NASA fake the moon landing?')">Moon landing</button>
+        <button type="button" class="example" onclick="useExample('Do vaccines cause autism?')">Vaccine claim</button>
+        <button type="button" class="example" onclick="useExample('5G mobile networks cause COVID-19')">5G &amp; COVID-19</button>
+      </div>
+
+      <div class="telemetry-strip" aria-label="Verification Engine Telemetry">
+        <div class="telemetry-item">
+          <span class="telemetry-dot"></span>
+          <span><strong>Tavily API</strong> &middot; Multi-source web search</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-dot"></span>
+          <span><strong>Groq Llama 3.3</strong> &middot; Evidence-grounded synthesis</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-dot"></span>
+          <span><strong>Authoritative Gate</strong> &middot; Zero hallucinated citations</span>
+        </div>
+        <div class="telemetry-item">
+          <span class="telemetry-dot"></span>
+          <span><strong>Heuristic Scoring</strong> &middot; Strict uncertainty thresholds</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="loading" id="loading" role="status" aria-live="polite">
+      <div class="spinner" aria-hidden="true"></div>
+      <p id="loadingTitle">Retrieving primary sources and evaluating evidence…</p>
+      <div class="loading-steps">
+        <span class="loading-step"><span class="telemetry-dot"></span> Web retrieval</span>
+        <span class="loading-step"><span class="telemetry-dot"></span> Source domain ranking</span>
+        <span class="loading-step"><span class="telemetry-dot"></span> Citation verification</span>
+        <span class="loading-step"><span class="telemetry-dot"></span> Report synthesis</span>
+      </div>
+    </section>
+
+    <section class="empty" id="empty" role="region" aria-live="polite">
+      <p id="emptyText">No result returned. Try a more specific claim.</p>
+    </section>
+
+    <section id="results" aria-live="polite" aria-label="Fact check results"></section>
+
+    <section class="news-wrap" id="live-news" aria-labelledby="newsTitle">
+      <div class="news-head">
+        <div>
+          <div class="news-kicker"><span class="live-dot news-pulse" aria-hidden="true"></span><b>THE LIVE DESK</b>&nbsp;· HEADLINES IN MOTION</div>
+          <h2 class="news-title" id="newsTitle">The world, as it develops.</h2>
+        </div>
+        <div class="news-tools">
+          <span class="news-updated" id="newsUpdated">Updating…</span>
+          <button type="button" class="news-refresh" id="refreshNewsBtn" onclick="loadNews(true)" aria-label="Refresh news headlines">
+            Refresh
+          </button>
+        </div>
+      </div>
+      <div class="news-controls" id="newsFilters" role="tablist" aria-label="News categories">
+        <button type="button" class="news-filter active" role="tab" aria-selected="true" data-filter="all" onclick="filterNews('all')">All</button>
+        <button type="button" class="news-filter" role="tab" aria-selected="false" data-filter="world" onclick="filterNews('world')">World</button>
+        <button type="button" class="news-filter" role="tab" aria-selected="false" data-filter="business" onclick="filterNews('business')">Business</button>
+        <button type="button" class="news-filter" role="tab" aria-selected="false" data-filter="technology" onclick="filterNews('technology')">Technology</button>
+        <button type="button" class="news-filter" role="tab" aria-selected="false" data-filter="science" onclick="filterNews('science')">Science</button>
+      </div>
+      <div id="newsContent" class="news-loading">Loading live headlines…</div>
+    </section>
+
+
+    <section class="product-story" id="how-it-works" aria-labelledby="storyTitle"><div class="section-label">THE VERIFYAI METHOD</div><div class="story-heading"><h2 id="storyTitle">From a question to a clearer picture.</h2><p>Verification is a process, not a badge. VerifyAI brings discovery, retrieval and review into one considered workflow.</p></div><div class="workflow-grid"><article class="workflow-step"><span class="step-index">01</span><h3>Discover</h3><p>Follow developing stories through the live news feed and identify claims worth a closer look.</p></article><article class="workflow-step"><span class="step-index">02</span><h3>Investigate</h3><p>Submit a claim or headline. The system searches for relevant reporting and supporting material.</p></article><article class="workflow-step"><span class="step-index">03</span><h3>Compare</h3><p>Review source links, evidence highlights and contextual signals rather than relying on a bare answer.</p></article><article class="workflow-step"><span class="step-index">04</span><h3>Decide</h3><p>Read the assessment with its confidence estimate—and retain your own judgement when evidence is incomplete.</p></article></div></section>
+    <section class="capabilities" aria-labelledby="capabilitiesTitle"><div class="section-label">WHAT'S INSIDE</div><div class="story-heading"><h2 id="capabilitiesTitle">One workspace. Two useful perspectives.</h2><p>Built around the way people encounter information: first through a story, then through a question.</p></div><div class="capability-grid"><article class="capability-card capability-featured"><span class="capability-number">01 / DISCOVERY</span><h3>Live news monitoring</h3><p>Scan current headlines across topic filters, check when the feed was updated, and open the original publisher's coverage.</p><span class="capability-foot">LIVE HEADLINES · TOPIC FILTERS · SOURCE LINKS</span></article><article class="capability-card"><span class="capability-number">02 / VERIFICATION</span><h3>Evidence-led claim review</h3><p>Investigate a statement with retrieved web evidence, a verdict assessment, confidence estimate and source references.</p><span class="capability-foot">CLAIM INPUT · EVIDENCE · VERDICT</span></article><article class="capability-card"><span class="capability-number">03 / TRANSPARENCY</span><h3>Source-first reporting</h3><p>Inspect citations and supporting context. When evidence is insufficient or conflicting, the system can return an uncertain assessment.</p><span class="capability-foot">CITATIONS · CONTEXT · UNCERTAINTY</span></article></div></section>
+    <section class="principles" aria-labelledby="principlesTitle"><div class="principles-copy"><div class="section-label">DESIGN PRINCIPLE</div><h2 id="principlesTitle">Confidence should never outrun evidence.</h2><p>VerifyAI is an assistive research tool—not an authority that decides what people should believe. Its job is to make the first round of checking faster and more transparent.</p></div><div class="principle-list"><div><b>01</b><span><strong>Show the trail</strong><small>Make source material visible so readers can inspect it themselves.</small></span></div><div><b>02</b><span><strong>Respect uncertainty</strong><small>Conflicting or thin evidence deserves a qualified result, not false certainty.</small></span></div><div><b>03</b><span><strong>Keep humans in control</strong><small>Use the output as a starting point for judgement, not a substitute for it.</small></span></div></div></section>
+    <section class="tech-section" aria-labelledby="techTitle"><div class="section-label">ENGINEERING NOTES</div><div class="story-heading"><h2 id="techTitle">A practical AI-assisted pipeline.</h2><p>The interface is backed by a Python and Flask application with retrieval and language-model integrations configured server-side.</p></div><div class="tech-list"><div><span>APPLICATION</span><strong>Python · Flask</strong><small>HTTP routes, request validation and server-rendered pages</small></div><div><span>WEB RETRIEVAL</span><strong>Tavily Search API</strong><small>Search results and source discovery, when configured</small></div><div><span>AI SYNTHESIS</span><strong>Groq API</strong><small>Language-model-assisted evidence synthesis, when configured</small></div><div><span>NEWS DISCOVERY</span><strong>News feed integration</strong><small>Live headline retrieval through the configured news provider</small></div></div><p class="tech-note">Provider availability depends on valid server-side environment variables. Review <code>.env.example</code> and the README for setup details. No API credentials belong in browser code.</p></section>
+    <section class="about-section" id="about" aria-labelledby="aboutTitle">
+      <div class="section-label">WHY VERIFYAI EXISTS</div>
+      <div class="about-grid">
+        <div>
+          <h2 id="aboutTitle">A better first step between seeing and sharing.</h2>
+          <p>VerifyAI is an evidence-assisted news intelligence and fact-checking platform designed to help readers examine claims, compare reporting and inspect supporting sources.</p>
+          <p>Viral misinformation spreads exponentially, while manual corroboration across primary sources is time-consuming. VerifyAI accelerates this initial research phase by retrieving credible citations, analyzing corroborating evidence, and formulating an objective verdict backed by transparent confidence scoring.</p>
+          <p>It is designed to support critical thinking—not replace trusted investigative reporting, primary scientific literature, or independent judgment.</p>
+        </div>
+        <div class="about-note">
+          <strong>The Evidence-First Philosophy</strong>
+          <p>Unlike ungrounded chatbot responses, VerifyAI operates under a strict retrieval-first constraint: if retrieved web evidence is missing, conflicting, or unverifiable, the system reports UNCERTAIN rather than guessing. Users are always encouraged to inspect primary sources directly.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer" id="footer">
+      <div>
+        <a class="footer-brand" href="/"><strong>Verify<span>AI</span></strong></a>
+        <p>News intelligence and evidence-led fact checking.</p>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/privacy">Privacy policy</a>
+          <a href="/terms">Terms of use</a>
+          <a href="#fact-check">Fact check</a>
+          <a href="#how-it-works">How it works</a>
+        </nav>
+      </div>
+      <div class="footer-meta">
+        <div>Independent news intelligence &amp; verification</div>
+        <div class="footer-copy">&copy; <span id="copyrightYear">{{ copyright_year|default('2026') }}</span> VerifyAI. All rights reserved.</div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    let currentResults = [];
+    let isChecking = false;
+
+    // Set Copyright Year
+    const copyrightElem = document.getElementById("copyrightYear");
+    if (copyrightElem) {
+      copyrightElem.textContent = new Date().getFullYear();
+    }
+
+    // Live Character Counter
+    const claimInput = document.getElementById("claimInput");
+    const charCount = document.getElementById("charCount");
+    if (claimInput && charCount) {
+      claimInput.addEventListener("input", () => {
+        charCount.textContent = claimInput.value.length.toLocaleString();
+      });
+    }
+
+    // Mobile Navigation Toggle
+    const menuToggle = document.getElementById("menuToggle");
+    const siteNav = document.getElementById("siteNav");
+
+    function setMenuState(open) {
+      if (!menuToggle || !siteNav) return;
+      menuToggle.setAttribute("aria-expanded", String(open));
+      menuToggle.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+      siteNav.classList.toggle("open", open);
+    }
+
+    menuToggle?.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      setMenuState(!isOpen);
+    });
+
+    siteNav?.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        setMenuState(false);
+        if (link.getAttribute("href")?.startsWith("#")) {
+          siteNav.querySelectorAll("a").forEach(a => a.classList.remove("active"));
+          link.classList.add("active");
+        }
+      });
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
+        setMenuState(false);
+        menuToggle?.focus();
+      }
+    });
+
+    const labels = {
+      true: "Verified true",
+      false: "False claim",
+      misleading: "Misleading",
+      uncertain: "Needs verification"
+    };
+
+    function esc(s) {
+      const d = document.createElement("div");
+      d.textContent = s ?? "";
+      return d.innerHTML;
+    }
+
+    function safeUrl(u) {
+      try {
+        const x = new URL(u);
+        return ["http:", "https:"].includes(x.protocol) ? x.href : "#";
+      } catch {
+        return "#";
+      }
+    }
+
+    function getDomainFromUrl(url) {
+      try {
+        const parsed = new URL(url);
+        return parsed.hostname.replace(/^www\./, "");
+      } catch {
+        return "";
+      }
+    }
+
+    function toast(msg) {
+      const existing = document.querySelector(".toast");
+      if (existing) existing.remove();
+      const t = document.createElement("div");
+      t.className = "toast";
+      t.setAttribute("role", "status");
+      t.textContent = msg;
+      document.body.appendChild(t);
+      setTimeout(() => t.remove(), 2800);
+    }
+
+    function useExample(v) {
+      if (isChecking) return;
+      const input = document.getElementById("claimInput");
+      input.value = v;
+      if (charCount) charCount.textContent = v.length.toLocaleString();
+      input.focus();
+    }
+
+    function clearClaim() {
+      if (isChecking) return;
+      const input = document.getElementById("claimInput");
+      input.value = "";
+      if (charCount) charCount.textContent = "0";
+      document.getElementById("results").innerHTML = "";
+      document.getElementById("empty").classList.remove("show");
+      document.getElementById("emptyText").innerHTML = "No result returned. Try a more specific claim.";
+      currentResults = [];
+      input.focus();
+      toast("Claim input and results cleared");
+    }
+
+    function setLoading(on) {
+      isChecking = on;
+      document.getElementById("loading").classList.toggle("show", on);
+      const checkBtn = document.getElementById("checkBtn");
+      const clearBtn = document.getElementById("clearBtn");
+      const input = document.getElementById("claimInput");
+      if (checkBtn) checkBtn.disabled = on;
+      if (clearBtn) clearBtn.disabled = on;
+      if (input) input.readOnly = on;
+      document.querySelectorAll(".example").forEach(b => b.disabled = on);
+    }
+
+    function getVerdictIcon(v) {
+      if (v === "true") {
+        return '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"></polyline></svg>';
+      }
+      if (v === "false") {
+        return '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>';
+      }
+      if (v === "misleading") {
+        return '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path><line x1="12" y1="9" x2="12" y2="13"></line><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>';
+      }
+      return '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>';
+    }
+
+    function renderCard(item, i) {
+      const r = item.result || {};
+      const v = (r.verdict || "UNCERTAIN").toLowerCase();
+      const conf = Number.isFinite(Number(r.confidence)) ? Math.max(0, Math.min(100, Number(r.confidence))) : 50;
+      const sources = Array.isArray(r.sources) ? r.sources : [];
+      const hi = Array.isArray(r.highlights) ? r.highlights : [];
+      const qs = Array.isArray(r.quotes) ? r.quotes : [];
+
+      const sourceHtml = sources.slice(0, 8).map(s => {
+        const href = safeUrl(s.url);
+        const domain = s.domain || getDomainFromUrl(href) || "Source";
+        const isExternal = href !== "#";
+        const tag = isExternal ? "a" : "div";
+        const attrs = isExternal ? ` href="${esc(href)}" target="_blank" rel="noopener noreferrer"` : "";
+        const close = isExternal ? "</a>" : "</div>";
+        return `<${tag} class="source"${attrs}>
+          <span>${esc(s.title || "Evidence citation")}</span>
+          <small>${esc(domain)} ${isExternal ? "↗" : ""}</small>
+        ${close}`;
+      }).join("");
+
+      return `<article class="card">
+        <div class="card-header">
+          <div class="report-badge-kicker">VERIFICATION REPORT &middot; CLAIM ${i + 1}</div>
+          <div class="card-top">
+            <div class="claim">${esc(item.claim)}</div>
+            <span class="badge ${v}">${getVerdictIcon(v)} ${esc(labels[v] || "Needs verification")}</span>
+          </div>
+          <div class="meta">
+            <div class="confidence-bar-wrap">
+              <div class="confidence-track" aria-hidden="true">
+                <div class="confidence-fill ${v}" style="width: ${conf}%;"></div>
+              </div>
+              <span class="confidence">${conf}% estimated confidence</span>
+            </div>
+            <span>&middot;</span>
+            <span class="source-count">${sources.length} cited source${sources.length === 1 ? "" : "s"}</span>
+          </div>
+        </div>
+
+        <div class="explain-card">
+          <div class="explain-label">Executive Finding</div>
+          <div class="explain">${esc(r.explanation || "No detailed explanation was returned.")}</div>
+        </div>
+
+        ${hi.length ? `<div class="highlights"><div class="highlights-title"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 11 12 14 22 4"></polyline><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path></svg> Key evidence findings</div><ul>${hi.slice(0, 4).map(x => `<li>${esc(x)}</li>`).join("")}</ul></div>` : ""}
+        ${qs.slice(0, 2).map(q => `<div class="quote">“${esc(q)}”</div>`).join("")}
+
+        <div class="actions">
+          <div class="actions-left">
+            <button type="button" class="ghost" id="toggleBtn${i}" onclick="toggleSources(${i})" aria-expanded="false" aria-controls="sources${i}">
+              View evidence &amp; sources <span id="arrow${i}">↓</span>
+            </button>
+            <button type="button" class="ghost" onclick="copyResult(${i})">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              Copy report
+            </button>
+          </div>
+          <span class="trust-note">${esc(r.trust_analysis || "Corroborated against primary sources.")}</span>
+        </div>
+
+        <div class="sources" id="sources${i}">
+          ${sourceHtml || "<span style='color:var(--muted);font-size:12px;padding:8px 0'>No source citations available for this evaluation.</span>"}
+        </div>
+      </article>`;
+    }
+
+    function toggleSources(i) {
+      const x = document.getElementById("sources" + i);
+      const btn = document.getElementById("toggleBtn" + i);
+      const arrow = document.getElementById("arrow" + i);
+      if (!x) return;
+      const isOpen = x.classList.toggle("show");
+      if (btn) {
+        btn.setAttribute("aria-expanded", String(isOpen));
+        if (btn.childNodes.length > 0 && btn.childNodes[0].nodeType === Node.TEXT_NODE) {
+          btn.childNodes[0].nodeValue = isOpen ? "Hide evidence & sources " : "View evidence & sources ";
+        }
+      }
+      if (arrow) arrow.textContent = isOpen ? "↑" : "↓";
+    }
+
+    async function copyResult(i) {
+      const x = currentResults[i];
+      if (!x) return;
+      const r = x.result || {};
+      const lines = [
+        `VerifyAI Verification Report`,
+        `Claim: ${x.claim}`,
+        `Verdict: ${r.verdict || "UNCERTAIN"}`,
+        `Confidence: ${r.confidence}%`,
+        `Summary: ${r.explanation || ""}`
+      ];
+      if (Array.isArray(r.highlights) && r.highlights.length) {
+        lines.push("Key Findings:");
+        r.highlights.forEach(h => lines.push(`• ${h}`));
+      }
+      if (Array.isArray(r.sources) && r.sources.length) {
+        lines.push("Sources:");
+        r.sources.slice(0, 5).forEach(s => lines.push(`- ${s.title}: ${s.url}`));
+      }
+      const text = lines.join("\n");
+
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          const copied = document.execCommand("copy");
+          area.remove();
+          if (!copied) throw new Error("copy failed");
+        }
+        toast("Verification report copied to clipboard");
+      } catch {
+        toast("Unable to copy to clipboard in this browser");
+      }
+    }
+
+    async function checkClaim() {
+      if (isChecking) return;
+      const input = document.getElementById("claimInput");
+      const q = input.value.trim();
+      if (!q) {
+        toast("Please enter a claim first.");
+        input.focus();
+        return;
+      }
+      if (q.length < 8) {
+        toast("Please enter a more complete claim (at least 8 characters).");
+        input.focus();
+        return;
+      }
+
+      const results = document.getElementById("results");
+      const empty = document.getElementById("empty");
+      results.innerHTML = "";
+      empty.classList.remove("show");
+      setLoading(true);
+
+      try {
+        const res = await fetch("/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: q })
+        });
+        
+        let data = null;
+        try {
+          data = await res.json();
+        } catch {
+          data = null;
+        }
+
+        if (res.status === 429) {
+          const errMsg = data && data.error ? data.error : "Daily limit reached. You can submit up to 3 fact-check searches per day.";
+          document.getElementById("emptyText").innerHTML = `<span class="error">${esc(errMsg)}</span>`;
+          empty.classList.add("show");
+          toast(errMsg);
+          return;
+        }
+
+        if (!res.ok) {
+          const errMsg = (data && data.error) ? data.error : `Verification failed (${res.status}). Please try again.`;
+          throw new Error(errMsg);
+        }
+
+        if (!data || !Array.isArray(data.responses) || !data.responses.length) {
+          throw new Error((data && data.error) ? data.error : "No verifiable claim was detected.");
+        }
+
+        currentResults = data.responses;
+        results.innerHTML = data.responses.map(renderCard).join("");
+        toast("Fact-check completed. Review the evidence and sources.");
+      } catch (e) {
+        document.getElementById("emptyText").innerHTML = `<span class="error">${esc(e.message || "Verification failed.")}</span>`;
+        empty.classList.add("show");
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    // Keyboard Shortcuts
+    document.getElementById("claimInput").addEventListener("keydown", e => {
+      if ((e.key === "Enter" && !e.shiftKey) || (e.key === "Enter" && (e.ctrlKey || e.metaKey))) {
+        e.preventDefault();
+        if (!isChecking) {
+          checkClaim();
+        }
+      }
+    });
+
+    // Smooth section scrolling
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener("click", e => {
+        const id = a.getAttribute("href").slice(1);
+        const el = document.getElementById(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    // Live News Handling
+    let liveNewsItems = [];
+    let activeNewsFilter = "all";
+    let newsTimer = 300;
+
+    function formatNewsTime(v) {
+      if (!v) return "Recent";
+      const d = new Date(v);
+      return Number.isNaN(d.getTime()) ? v : d.toLocaleString([], { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" });
+    }
+
+    function newsCategory(n) {
+      const raw = ((n.category || "") + "").toLowerCase();
+      if (raw === "world") return "world";
+      if (raw === "business" || raw === "economy") return "business";
+      if (raw === "technology" || raw === "tech") return "technology";
+      if (raw === "science" || raw === "health") return "science";
+
+      const s = ((n.title || "") + " " + (n.source || "")).toLowerCase();
+      if (/market|stock|economy|inflation|bank|finance|trade|revenue|investor/.test(s)) return "business";
+      if (/technology|tech|ai|chip|cyber|software|meta|apple|nvidia|google/.test(s)) return "technology";
+      if (/science|space|climate|nasa|research|health|vaccine|disease|virus/.test(s)) return "science";
+      return "world";
+    }
+
+    function renderNews(items) {
+      liveNewsItems = Array.isArray(items) ? items : [];
+      const box = document.getElementById("newsContent");
+      const visible = liveNewsItems.filter(n => activeNewsFilter === "all" || newsCategory(n) === activeNewsFilter).slice(0, 10);
+
+      if (!visible.length) {
+        box.className = "news-empty";
+        box.textContent = "No live stories in this section right now.";
+        return;
+      }
+
+      box.className = "news-grid";
+      box.innerHTML = visible.map((n, i) => {
+        const href = safeUrl(n.url);
+        const tag = href !== "#" ? "a" : "div";
+        const attrs = href !== "#" ? ` href="${esc(href)}" target="_blank" rel="noopener noreferrer"` : "";
+        const close = href !== "#" ? "</a>" : "</div>";
+        const isFeatured = i === 0 && activeNewsFilter === "all";
+        const cat = esc(n.category || newsCategory(n));
+        const src = esc(n.source || "News");
+
+        return `<${tag} class="news-item ${isFeatured ? 'featured' : ''}"${attrs}>
+          <div class="news-source">${isFeatured ? '<span class="live-dot" aria-hidden="true"></span>' : ''}${src} &middot; ${cat}</div>
+          <h3>${esc(n.title || "")}</h3>
+          <div class="news-meta">
+            <span>${esc(formatNewsTime(n.publishedAt || n.published || ""))}</span>
+            <span class="news-arrow">${href !== "#" ? "Open source ↗" : "Source unavailable"}</span>
+          </div>
+        ${close}`;
+      }).join("");
+
+      document.getElementById("newsUpdated").textContent = "Updated just now";
+    }
+
+    function filterNews(filter) {
+      activeNewsFilter = filter;
+      document.querySelectorAll(".news-filter").forEach(b => {
+        const isActive = b.dataset.filter === filter;
+        b.classList.toggle("active", isActive);
+        b.setAttribute("aria-selected", String(isActive));
+      });
+      renderNews(liveNewsItems);
+    }
+
+    async function loadNews(force = false) {
+      const box = document.getElementById("newsContent");
+      if (force) {
+        box.className = "news-loading";
+        box.textContent = "Refreshing live headlines…";
+      }
+      try {
+        const res = await fetch("/breaking-news?ts=" + Date.now(), { cache: "no-store" });
+        if (!res.ok) throw new Error("news request failed");
+        renderNews(await res.json());
+        newsTimer = 300;
+      } catch (e) {
+        box.className = "news-empty";
+        box.textContent = "Live headlines are temporarily unavailable. Click refresh to try again.";
+      }
+    }
+
+    setInterval(() => {
+      newsTimer = Math.max(0, newsTimer - 1);
+      if (newsTimer === 0) loadNews();
+      const el = document.getElementById("newsUpdated");
+      if (el && newsTimer > 0 && newsTimer < 300) {
+        el.textContent = "Next refresh in " + Math.ceil(newsTimer / 60) + " min";
+      }
+    }, 1000);
+
+    // Initial news load
+    loadNews();
+  </script>
+</body>
+</html>
